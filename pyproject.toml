@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "flaring-methane-watch"
 version = "0.1.0"
-description = "Gas-flaring and methane-emission monitoring from VIIRS Nightfire and satellite detections: site clustering, volume estimation and policy compliance tracking"
+description = "Monitor gas flaring with VIIRS Nightfire: flare-site catalogue, flared volume, CO2 and methane slip, and routine-flaring compliance"
 readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "Michele Vittorio"}]
