@@ -48,6 +48,31 @@ python examples/demo.py
 
 Emission factors here are screening defaults from the literature. Calibrate them against reported volumes for your basin, and publish the factors you use. Attribution of a site to an operator needs independent confirmation.
 
+## Maps and GIS files
+
+`python examples/gis_outputs.py` writes the results as standard GIS files and draws the map below. Copies are in [`docs/sample_outputs/`](docs/sample_outputs/) (synthetic detections around a made-up basin centre in West Texas, EPSG:4326).
+
+![map](docs/figures/flare_sites_map.png)
+
+| File | Contents |
+|---|---|
+| [`flare_sites.gpkg`](docs/sample_outputs/flare_sites.gpkg) | layer flare_sites: one point per persistent site with volume, CO2, CH4 slip and the routine-flaring flag; layer detections: every night-time detection |
+| [`flare_density.tif`](docs/sample_outputs/flare_density.tif) | radiant heat summed on a 0.01° grid (MW-nights) |
+
+GeoTIFFs are tiled and compressed with overviews, and every band is named. GeoPackages can hold several layers. Both open directly in ArcGIS Pro (drag into the map or Add Data), QGIS (Layer > Add Layer, or drag and drop) and GeoLibre, and in Python:
+
+```python
+import rasterio
+with rasterio.open("docs/sample_outputs/flare_density.tif") as src:
+    print(src.crs, src.descriptions)
+    band1 = src.read(1)
+import geopandas as gpd
+print(gpd.list_layers("docs/sample_outputs/flare_sites.gpkg"))
+gdf = gpd.read_file("docs/sample_outputs/flare_sites.gpkg")
+```
+
+The writers are in `flarewatch.geoout` (`write_geotiff`, `write_vector`, `polygons_from_labels`) if you want the same outputs from your own data. They need `pip install ".[gis]"` (rasterio, geopandas, pyarrow).
+
 ## References
 
 - Elvidge, C. D., Zhizhin, M., Hsu, F.-C., & Baugh, K. E. (2013). VIIRS Nightfire: Satellite pyrometry at night. *Remote Sensing*, 5(9), 4423–4449. https://doi.org/10.3390/rs5094423
