@@ -81,9 +81,9 @@ The writers are in `flarewatch.geoout` (`write_geotiff`, `write_vector`, `polygo
   Calibrates radiant heat to flared gas volume; the basis of the volume estimates.
 - Plant, G., et al. (2022). Inefficient and unlit natural gas flares both emit large quantities of methane. *Science*, 377(6614), 1566–1571. https://doi.org/10.1126/science.abq0385
   Field measurements of flare destruction efficiency and unlit flares; the default methane-slip factors in `emissions.py`.
-- IPCC (2021). *Climate Change 2021: The Physical Science Basis*, Working Group I, Chapter 7, Table 7.15 (GWP of fossil methane: 82.5 over 20 years, 29.8 over 100 years).
+- IPCC (2021). *Climate Change 2021: The Physical Science Basis*, Working Group I, Chapter 7, Table 7.15 (GWP of fossil methane: 82.5 over 20 years, 29.8 over 100 years). Cambridge University Press. https://doi.org/10.1017/9781009157896
   Source of the methane global warming potentials used to convert methane to CO₂-equivalent.
-- World Bank (2026). *2026 Global Gas Flaring Tracker Report*. Global Flaring and Methane Reduction Partnership.
+- World Bank (2026). *Global Gas Flaring Tracker Report, June 2026*. Global Flaring and Methane Reduction Partnership. https://doi.org/10.1596/45260
   Official country flaring volumes for benchmarking results and the context for Zero Routine Flaring 2030.
 
 ## Citation and license
