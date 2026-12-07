@@ -234,6 +234,10 @@ write_geotiff("stack.tif", stack, grid.transform, grid.crs, band_names=labels)
 - 1:10m basemap lines are generalised to about 1 km; do not use them to decide which
   state a flare near the border is in.
 
+## Learning with this repo
+
+If you are studying emissions monitoring, this repo doubles as a course module: how satellites see flares, the assumptions behind CO2 and methane estimates (destruction efficiency above all), and robust trends for policy. The questions and exercises are in [LEARNING.md](LEARNING.md), with answer sketches you can open after trying them. Corrections and better answers are welcome.
+
 ## References
 
 - Elvidge, C. D., Zhizhin, M., Hsu, F.-C., & Baugh, K. E. (2013). VIIRS Nightfire: Satellite pyrometry at night. *Remote Sensing*, 5(9), 4423–4449. https://doi.org/10.3390/rs5094423
