@@ -41,3 +41,10 @@ def test_routine_flags():
     df = df.join(fl["site_id"]).fillna({"site_id": -1})
     flags = routine_flaring_flags(df.assign(site_id=df.site_id.astype(int)), min_persistence=0.2)
     assert len(flags) > 0 and flags.max() <= 1
+
+
+def test_cluster_sites_on_no_detections():
+    import pandas as pd
+    from flarewatch.detections import cluster_sites
+    out = cluster_sites(pd.DataFrame({"lat": [], "lon": []}))
+    assert out.empty and "site_id" in out

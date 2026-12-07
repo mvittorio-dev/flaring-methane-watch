@@ -23,6 +23,9 @@ def cluster_sites(df, eps_km=0.75, min_samples=5):
     """Group repeated detections into persistent sites using haversine DBSCAN.
     Returns df with integer ``site_id`` (-1 = transient / noise)."""
     out = df.copy()
+    if out.empty:
+        out["site_id"] = pd.Series(dtype=int)
+        return out
     X = np.radians(out[["lat", "lon"]].to_numpy())
     labels = DBSCAN(eps=eps_km / EARTH_KM, min_samples=min_samples, metric="haversine",
                     algorithm="ball_tree").fit_predict(X)
