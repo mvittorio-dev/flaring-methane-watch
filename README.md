@@ -234,9 +234,9 @@ write_geotiff("stack.tif", stack, grid.transform, grid.crs, band_names=labels)
 - 1:10m basemap lines are generalised to about 1 km; do not use them to decide which
   state a flare near the border is in.
 
-## Learning with this repo
+## Technical notes
 
-If you are studying emissions monitoring, this repo doubles as a course module: how satellites see flares, the assumptions behind CO2 and methane estimates (destruction efficiency above all), and robust trends for policy. The questions and exercises are in [LEARNING.md](LEARNING.md), with answer sketches you can open after trying them. Corrections and better answers are welcome.
+How flares are detected and grouped into sites, how radiant heat becomes volumes and emissions, why destruction efficiency is the assumption that matters most, and how to read the trends and routine-flaring flags. See [TECHNICAL_NOTES.md](TECHNICAL_NOTES.md).
 
 ## References
 
